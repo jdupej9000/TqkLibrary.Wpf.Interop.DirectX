@@ -48,7 +48,7 @@ jobs:
           $exe = Get-ChildItem $dst -Recurse -Filter git-cliff.exe | Select-Object -First 1
           Add-Content -Path $env:GITHUB_PATH -Value $exe.DirectoryName
 
-      - name: Build + pack (native x64/Win32 + managed)
+      - name: Build + pack (native x64/Win32/ARM64 + managed)
         shell: pwsh
         run: ./.github/workflows/BuildCI.ps1   # build + pack only; nuget push handled below
 

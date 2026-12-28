@@ -25,8 +25,8 @@ Same as [WPFDXInterop](https://github.com/microsoft/WPFDXInterop) but different 
     </Grid>
 </Window>
 ```
-Note: Make sure set your project build target to `x86` or `x64`   
-Require: C++ 14 (install [vc_redist](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) 2015 x86/x64 or higher)  
+Note: Make sure set your project build target to `x86`, `x64` or `ARM64`   
+Require: C++ 14 (install [vc_redist](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) 2015 x86/x64 or higher, or the ARM64 package for `ARM64`)  
 
 # LICENSE
 MIT

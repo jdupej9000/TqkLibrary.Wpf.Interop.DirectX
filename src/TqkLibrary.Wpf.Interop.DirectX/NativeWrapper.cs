@@ -24,11 +24,25 @@ namespace TqkLibrary.Wpf.Interop.DirectX
 
             string path = Path.Combine(
                 baseDir,
-                Environment.Is64BitProcess ? "x64" : "x86");
+                GetNativeDirectoryName());
 
             bool r = SetDllDirectory(path);
             if (!r)
                 throw new InvalidOperationException("Can't set Kernel32.SetDllDirectory");
+        }
+
+        static string GetNativeDirectoryName()
+        {
+#if NET5_0_OR_GREATER
+            bool isArm64 = RuntimeInformation.ProcessArchitecture == Architecture.Arm64;
+#else
+            // RuntimeInformation needs net471+. Windows sets this variable per process, so an
+            // emulated x64 process on an arm64 machine sees AMD64 here.
+            bool isArm64 = string.Equals(
+                Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE"), "ARM64", StringComparison.OrdinalIgnoreCase);
+#endif
+            if (isArm64) return "ARM64";
+            return Environment.Is64BitProcess ? "x64" : "x86";
         }
 
         [DllImport("Kernel32.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
