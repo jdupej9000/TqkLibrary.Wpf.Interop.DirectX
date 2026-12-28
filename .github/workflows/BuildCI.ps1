@@ -1,4 +1,4 @@
-# CI build script: native (x64 + Win32) + managed pack. NO nuget push -- the release.yml
+# CI build script: native (x64 + Win32 + ARM64) + managed pack. NO nuget push -- the release.yml
 # workflow handles publishing (GitHub Release asset + optional nuget.org). Resolves the src/
 # dir from this script's location, so it can be invoked from the repo root.
 $ErrorActionPreference = 'Stop'
@@ -35,6 +35,7 @@ $header = @'
 
 Remove-Item -Recurse -Force .\x64\Release\** -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force .\x86\Release\** -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force .\ARM64\Release\** -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force .\TqkLibrary.Wpf.Interop.DirectX\bin\Release\** -ErrorAction SilentlyContinue
 
 # Restore native NuGet packages (packages.config) before building
@@ -42,7 +43,7 @@ $sln = Get-ChildItem $root -Filter *.sln | Select-Object -First 1
 if ($sln) { Write-Host "Restoring $($sln.Name) ..."; nuget restore $sln.FullName | Out-Host }
 
 $nativeProj = "$root\TqkLibrary.Wpf.Interop.DirectX.Native\TqkLibrary.Wpf.Interop.DirectX.Native.vcxproj"
-foreach ($platform in @('x64','Win32')) {
+foreach ($platform in @('x64','Win32','ARM64')) {
     Write-Host "Building native $platform ..."
     & $msbuild $nativeProj /t:Rebuild /p:Configuration=Release /p:Platform=$platform /p:SolutionDir="$root\" /v:minimal /nologo
     if ($LASTEXITCODE -ne 0) { throw "Native build failed ($platform)" }
